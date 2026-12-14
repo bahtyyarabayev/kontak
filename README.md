@@ -2,6 +2,8 @@
 
 KonTak is a reservation and room-management platform built for small hotels, guesthouses (pansiyon), bungalows and vacation rentals in Türkiye. It is live in production with paying customers, available as an Android app and a web panel that share the same real-time data.
 
+**Live website:** https://kontak-rezervasyon.web.app/
+
 ## Features
 
 - **Horizontal room calendar**: rooms on rows, days on columns, color-coded reservation states
