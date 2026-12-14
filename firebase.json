@@ -1,0 +1,60 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "storage": {
+    "bucket": "kontak-rezervasyon.firebasestorage.app",
+    "rules": "storage.rules"
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "predeploy": [
+        "npm --prefix \"$RESOURCE_DIR\" run build"
+      ]
+    }
+  ],
+  "hosting": {
+    "public": "kontak-web/dist",
+    "trailingSlash": false,
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/giris",
+        "destination": "/uygulama.html"
+      },
+      {
+        "source": "/kayit",
+        "destination": "/uygulama.html"
+      },
+      {
+        "source": "/panel",
+        "destination": "/uygulama.html"
+      },
+      {
+        "source": "/panel/**",
+        "destination": "/uygulama.html"
+      },
+      {
+        "source": "/admin",
+        "destination": "/uygulama.html"
+      },
+      {
+        "source": "/admin/**",
+        "destination": "/uygulama.html"
+      }
+    ],
+    "redirects": [
+      {
+        "source": "/rehber/kbs-kimlik-bildirim-sistemi-nedir",
+        "destination": "/rehber",
+        "type": 301
+      }
+    ]
+  }
+}

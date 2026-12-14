@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: 'Inter', system-ui, sans-serif; }
+#root { min-height: 100vh; }
+
+/* Panel (giriş sonrası) karanlık mod renk token'ları — TakvimSection gibi satır-içi
+   (inline style) renk kullanan bileşenler bu değişkenler üzerinden tema değiştirir. */
+:root {
+  --cal-bg: #ffffff;
+  --cal-bg-alt: #f8fafc;
+  --cal-header-bg: #f8fafc;
+  --cal-text-strong: #1e293b;
+  --cal-text-muted: #64748b;
+  --cal-text-faint: #94a3b8;
+  --cal-border: #e2e8f0;
+  --cal-border-soft: #f1f5f9;
+}
+.dark {
+  --cal-bg: #0f172a;
+  --cal-bg-alt: #1e293b;
+  --cal-header-bg: #1e293b;
+  --cal-text-strong: #f1f5f9;
+  --cal-text-muted: #94a3b8;
+  --cal-text-faint: #64748b;
+  --cal-border: #334155;
+  --cal-border-soft: #1e293b;
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, #1565C0 0%, #0D47A1 50%, #0a2f6e 100%);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

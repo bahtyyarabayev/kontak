@@ -1,0 +1,138 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == "abayevbahtyyar@gmail.com";
+    }
+    // Ücretli plan alanları: kullanıcı bunları kendisi yükseltemez, sadece admin atar.
+    function planKeys() {
+      return ['plan', 'isOnTrial', 'trialStartMs', 'trialUsed', 'planEndMs', 'rezervasyonHakki', 'paketGecmisi'];
+    }
+    // Kullanılan rezervasyon sayacı sadece artabilir (silinen rezervasyon hakkı geri vermez).
+    function sayacGeriGitmiyor() {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(['kullanilanRezervasyon'])
+        || (request.resource.data.kullanilanRezervasyon is int
+            && request.resource.data.kullanilanRezervasyon >= resource.data.get('kullanilanRezervasyon', 0));
+    }
+    function changedPlanKeys() {
+      return request.resource.data.diff(resource.data).affectedKeys().intersection(planKeys().toSet());
+    }
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+    // Mobildeki startTrial: tek seferlik, sadece Başlangıç planı, başlangıç zamanı "şimdi" olmalı.
+    function isValidTrialStart() {
+      let d = request.resource.data;
+      return d.plan == 'starter' && d.isOnTrial == true && d.trialUsed == true
+        && d.trialStartMs is int
+        && d.trialStartMs > request.time.toMillis() - 600000
+        && d.trialStartMs < request.time.toMillis() + 600000;
+    }
+    function isValidOwnerCreate() {
+      let d = request.resource.data;
+      return (d.get('plan', 'free') == 'free'
+          && d.get('isOnTrial', false) == false
+          && !d.keys().hasAny(['trialStartMs', 'trialUsed', 'planEndMs', 'rezervasyonHakki', 'paketGecmisi']))
+        || isValidTrialStart();
+    }
+    function isValidOwnerUpdate() {
+      let d = request.resource.data;
+      return sayacGeriGitmiyor() && silmeIsaretiGeriAlinmiyor() && (changedPlanKeys().size() == 0
+        // Ücretsiz plana düşme (iptal / deneme bitişi)
+        || (d.plan == 'free' && d.get('isOnTrial', false) == false
+            && changedPlanKeys().hasOnly(['plan', 'isOnTrial']))
+        // Dönem sonunda iptal: plan ve bitiş aynı kalır, sadece deneme bayrağı kapanır
+        || (d.get('isOnTrial', false) == false && changedPlanKeys().hasOnly(['isOnTrial']))
+        || (resource.data.get('trialUsed', false) != true && isValidTrialStart()
+            && changedPlanKeys().hasOnly(['plan', 'isOnTrial', 'trialStartMs', 'trialUsed'])));
+    }
+
+    // Hesap silme: kullanıcı önce users/{uid}.hesapSiliniyor = true yazar (bir daha geri alamaz),
+    // ardından kendi verilerini silinenler kopyası olmadan silebilir. Böylece normal kullanımda
+    // "kopyasız silme yok" koruması bozulmaz; işaret sadece hesabını gerçekten silen için açılır.
+    function silmeIsaretiGeriAlinmiyor() {
+      return resource.data.get('hesapSiliniyor', false) != true
+        || request.resource.data.get('hesapSiliniyor', false) == true;
+    }
+    function hesapSiliniyor(userId) {
+      return get(/databases/$(database)/documents/users/$(userId)).data.get('hesapSiliniyor', false) == true;
+    }
+
+    function silinenTur(koleksiyon) {
+      return koleksiyon == 'rezervasyonlar' ? 'rezervasyon' : (koleksiyon == 'kayitlar' ? 'kayit' : 'oda');
+    }
+    function silinenKoleksiyon(tur) {
+      return tur == 'rezervasyon' ? 'rezervasyonlar' : (tur == 'kayit' ? 'kayitlar' : 'odalar');
+    }
+    // Kopya, silinmekte olan dokümanın birebir aynısı olmalı ve doküman aynı batch'te silinmeli
+    // (sahte ya da değiştirilmiş kopya yazılamaz, silinmeyen bir şey için kopya oluşturulamaz).
+    function gecerliSilinenKopya(userId, silId) {
+      let d = request.resource.data;
+      let asil = /databases/$(database)/documents/users/$(userId)/$(silinenKoleksiyon(d.tur))/$(d.orijinalId);
+      return d.keys().hasOnly(['tur', 'orijinalId', 'silinmeZamaniMs', 'veri'])
+        && d.tur in ['rezervasyon', 'kayit', 'oda']
+        && d.orijinalId is string
+        && silId == d.tur + '_' + d.orijinalId
+        && d.silinmeZamaniMs is int
+        && exists(asil) && !existsAfter(asil)
+        && d.veri == get(asil).data;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isAdmin() || (isOwner(userId) && isValidOwnerCreate());
+      allow update: if isAdmin() || (isOwner(userId) && isValidOwnerUpdate());
+      allow delete: if isAdmin() || (isOwner(userId) && resource.data.get('hesapSiliniyor', false) == true);
+
+      // Müşterinin sildiği rezervasyon / kayıt formu / odanın kopyası. Müşteri sadece silerken
+      // kopya yazabilir; okuyamaz, değiştiremez, silemez. Sadece admin görür ve kalıcı siler.
+      // İstisna: hesabını silen kullanıcı (hesapSiliniyor) kendi kopyalarını listeleyip silebilir.
+      match /silinenler/{silId} {
+        allow update: if isAdmin();
+        allow read, delete: if isAdmin() || (isOwner(userId) && hesapSiliniyor(userId));
+        allow create: if isAdmin() || (isOwner(userId) && gecerliSilinenKopya(userId, silId));
+      }
+
+      match /{subcollection}/{docId} {
+        allow read, create, update: if subcollection != 'silinenler'
+          && request.auth != null && (request.auth.uid == userId || isAdmin());
+        // Rezervasyon, kayıt formu ve oda ancak aynı batch'te silinenler'e kopyası yazılırsa silinebilir
+        allow delete: if subcollection != 'silinenler' && (isAdmin() || (isOwner(userId)
+          && (hesapSiliniyor(userId) || !(subcollection in ['rezervasyonlar', 'kayitlar', 'odalar'])
+            || existsAfter(/databases/$(database)/documents/users/$(userId)/silinenler/$(silinenTur(subcollection) + '_' + docId)))));
+      }
+    }
+
+    // Herkese açık iletişim formu: ziyaretçi mesaj oluşturabilir, sadece admin okuyabilir/silebilir.
+    // Sadece bilinen alanlar, makul uzunluklar ve "şimdi" zamanı kabul edilir — bot ile dev/uydurma
+    // kayıt yazılamaz. (IP başına sınır kurallarla yapılamaz; o seviye için App Check gerekir.)
+    function gecerliIletisimMesaji() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['adSoyad', 'email', 'telefon', 'mesaj', 'olusturmaZamaniMs', 'createdAt'])
+        && d.keys().hasAll(['adSoyad', 'email', 'mesaj', 'olusturmaZamaniMs'])
+        && d.adSoyad is string && d.adSoyad.size() > 0 && d.adSoyad.size() <= 100
+        && d.email is string && d.email.size() <= 200 && d.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && d.mesaj is string && d.mesaj.size() > 0 && d.mesaj.size() <= 5000
+        && (!d.keys().hasAny(['telefon']) || (d.telefon is string && d.telefon.size() <= 30))
+        && d.olusturmaZamaniMs is int
+        && d.olusturmaZamaniMs > request.time.toMillis() - 600000
+        && d.olusturmaZamaniMs < request.time.toMillis() + 600000
+        && (!d.keys().hasAny(['createdAt']) || d.createdAt == request.time);
+    }
+    match /iletisimMesajlari/{msgId} {
+      allow create: if gecerliIletisimMesaji();
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Web admin sayfası adminliği bu dokümanı okuyarak anlar (e-posta web koduna yazılmaz).
+    match /adminKontrol/{docId} {
+      allow read: if isAdmin();
+    }
+
+    // Fiyatlandırma: herkes okuyabilir (anasayfa dahil, giriş yapmadan), sadece admin düzenleyebilir.
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "145043446875",
+    "project_id": "kontak-rezervasyon",
+    "storage_bucket": "kontak-rezervasyon.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:145043446875:android:8ba1844eb2706dfeb1737e",
+        "android_client_info": {
+          "package_name": "com.aistudio.rezervasyon.plnycr"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "145043446875-66k8kcol2f49bphjdpqs1f05p6vlfvgf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.rezervasyon.plnycr",
+            "certificate_hash": "4d4a16d9164e3a14ac871d10aba33545edea344c"
+          }
+        },
+        {
+          "client_id": "145043446875-v8recdpfjkab4qdklpg7kis8s3ckbii4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDRHgf6ihAQv3HiLcT7UYye0pZQDRR44O4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "145043446875-v8recdpfjkab4qdklpg7kis8s3ckbii4.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

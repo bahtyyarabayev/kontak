@@ -1,0 +1,6 @@
+{
+  "name": "Rezervasyon Takvimi",
+  "description": "Odalarınızı ve rezervasyonlarınızı yönetin. Yatay takvim tablosu, renkli durumlar, oda ekleme ve detaylı rezervasyon kayıtları.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

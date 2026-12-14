@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KonTak – Rezervasyon Yönetimi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1565C0',
+            'primary-dark': '#0D47A1',
+            'primary-light': '#1976D2',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; }
+    .gradient-bg { background: linear-gradient(135deg, #1565C0 0%, #0D47A1 50%, #0a2f6e 100%); }
+    .gradient-text { background: linear-gradient(135deg, #60a5fa, #a5b4fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(21, 101, 192, 0.15); }
+    .nav-blur { backdrop-filter: blur(12px); background: rgba(255,255,255,0.92); }
+  </style>
+</head>
+<body class="font-sans text-gray-900 bg-white">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-gray-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Logo -->
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl gradient-bg flex items-center justify-center shadow">
+            <span class="text-white font-black text-sm">K</span>
+          </div>
+          <span class="font-extrabold text-xl text-primary">KonTak</span>
+        </div>
+
+        <!-- Nav Links (desktop) -->
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+          <a href="#ozellikler" class="hover:text-primary transition-colors">Özellikler</a>
+          <a href="#nasil-calisir" class="hover:text-primary transition-colors">Nasıl Çalışır?</a>
+          <a href="#fiyatlar" class="hover:text-primary transition-colors">Fiyatlar</a>
+        </div>
+
+        <!-- Auth Buttons -->
+        <div class="flex items-center gap-3">
+          <a href="login.html" class="text-sm font-semibold text-primary hover:text-primary-dark transition-colors px-3 py-2">
+            Giriş Yap
+          </a>
+          <a href="register.html" class="text-sm font-semibold text-white gradient-bg px-4 py-2 rounded-xl hover:opacity-90 transition-opacity shadow-sm">
+            Kayıt Ol
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="gradient-bg min-h-screen flex items-center pt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24 w-full">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+        <!-- Sol: Metin -->
+        <div>
+          <div class="inline-flex items-center gap-2 bg-white/10 text-white text-xs font-semibold px-3 py-1.5 rounded-full mb-6 border border-white/20">
+            <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+            Ücretsiz başlayın
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">
+            Rezervasyon<br/>
+            yönetimi,<br/>
+            <span class="gradient-text">kolaylaştı.</span>
+          </h1>
+
+          <p class="text-blue-100 text-lg leading-relaxed mb-10 max-w-md">
+            Odalarınızı, misafirlerinizi ve rezervasyonlarınızı tek bir yerden yönetin.
+            Günlük hatırlatmalar, anlık senkronizasyon.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="register.html"
+               class="inline-flex items-center justify-center gap-2 bg-white text-primary font-bold px-8 py-4 rounded-2xl hover:bg-blue-50 transition-colors shadow-lg text-base">
+              Hemen Başlayın
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </a>
+            <a href="#nasil-calisir"
+               class="inline-flex items-center justify-center gap-2 border border-white/30 text-white font-semibold px-8 py-4 rounded-2xl hover:bg-white/10 transition-colors text-base">
+              Nasıl çalışır?
+            </a>
+          </div>
+
+          <div class="flex items-center gap-6 mt-10 text-blue-200 text-sm">
+            <div class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              Kredi kartı gerekmez
+            </div>
+            <div class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              Mobil ile senkron
+            </div>
+          </div>
+        </div>
+
+        <!-- Sağ: Dashboard Mockup -->
+        <div class="hidden lg:block">
+          <div class="bg-white/10 backdrop-blur rounded-3xl p-1.5 border border-white/20 shadow-2xl">
+            <div class="bg-white rounded-2xl overflow-hidden">
+              <!-- Mockup Header -->
+              <div class="gradient-bg px-5 py-4 flex items-center justify-between">
+                <div>
+                  <p class="text-blue-200 text-xs">Bugün</p>
+                  <p class="text-white font-bold text-sm">22 Haziran 2026</p>
+                </div>
+                <div class="flex gap-2">
+                  <div class="w-2 h-2 rounded-full bg-white/40"></div>
+                  <div class="w-2 h-2 rounded-full bg-white/40"></div>
+                  <div class="w-2 h-2 rounded-full bg-white/40"></div>
+                </div>
+              </div>
+              <!-- Mockup Stats -->
+              <div class="grid grid-cols-3 gap-3 p-4">
+                <div class="bg-blue-50 rounded-xl p-3 text-center">
+                  <p class="text-2xl font-black text-primary">5</p>
+                  <p class="text-xs text-gray-500 mt-0.5">Oda</p>
+                </div>
+                <div class="bg-green-50 rounded-xl p-3 text-center">
+                  <p class="text-2xl font-black text-green-600">12</p>
+                  <p class="text-xs text-gray-500 mt-0.5">Rezervasyon</p>
+                </div>
+                <div class="bg-orange-50 rounded-xl p-3 text-center">
+                  <p class="text-2xl font-black text-orange-500">3</p>
+                  <p class="text-xs text-gray-500 mt-0.5">Bugün Giriş</p>
+                </div>
+              </div>
+              <!-- Mockup Reservations -->
+              <div class="px-4 pb-4 space-y-2">
+                <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide">Aktif Rezervasyonlar</p>
+                <div class="flex items-center gap-3 bg-gray-50 rounded-xl p-3">
+                  <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-xs font-bold">AY</div>
+                  <div class="flex-1">
+                    <p class="text-sm font-semibold text-gray-800">Ahmet Yılmaz</p>
+                    <p class="text-xs text-gray-400">Deniz Manzaralı · 3 gece</p>
+                  </div>
+                  <span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-medium">Ödendi</span>
+                </div>
+                <div class="flex items-center gap-3 bg-gray-50 rounded-xl p-3">
+                  <div class="w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center text-white text-xs font-bold">FK</div>
+                  <div class="flex-1">
+                    <p class="text-sm font-semibold text-gray-800">Fatma Kaya</p>
+                    <p class="text-xs text-gray-400">Suit Oda · 5 gece</p>
+                  </div>
+                  <span class="text-xs bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-full font-medium">Kapora</span>
+                </div>
+                <div class="flex items-center gap-3 bg-gray-50 rounded-xl p-3">
+                  <div class="w-8 h-8 rounded-full bg-orange-400 flex items-center justify-center text-white text-xs font-bold">MÖ</div>
+                  <div class="flex-1">
+                    <p class="text-sm font-semibold text-gray-800">Mehmet Öztürk</p>
+                    <p class="text-xs text-gray-400">Villa · 7 gece</p>
+                  </div>
+                  <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-medium">Beklemede</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ÖZELLİKLER -->
+  <section id="ozellikler" class="py-24 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-black text-gray-900 mb-4">İhtiyacınız olan her şey</h2>
+        <p class="text-gray-500 text-lg max-w-xl mx-auto">Küçük pansiyondan büyük otele, her ölçekte çalışan rezervasyon yönetim sistemi.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <div class="bg-white rounded-2xl p-6 card-hover border border-gray-100">
+          <div class="w-12 h-12 gradient-bg rounded-2xl flex items-center justify-center mb-4 shadow">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-lg text-gray-900 mb-2">Takvim Görünümü</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Tüm rezervasyonlarınızı aylık takvimde görün. Doluluk oranını tek bakışta anlayın.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 card-hover border border-gray-100">
+          <div class="w-12 h-12 gradient-bg rounded-2xl flex items-center justify-center mb-4 shadow">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-lg text-gray-900 mb-2">Oda Yönetimi</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Oda, daire, villa, stüdyo — tüm mülk türlerini ekleyin, düzenleyin, takip edin.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 card-hover border border-gray-100">
+          <div class="w-12 h-12 gradient-bg rounded-2xl flex items-center justify-center mb-4 shadow">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-lg text-gray-900 mb-2">Günlük Hatırlatmalar</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Her sabah 08:00'de o gün giriş ve çıkış yapacak misafirler için bildirim alın.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 card-hover border border-gray-100">
+          <div class="w-12 h-12 gradient-bg rounded-2xl flex items-center justify-center mb-4 shadow">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-lg text-gray-900 mb-2">Mobil Senkronizasyon</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Web ve mobil uygulama aynı veriye bağlı. Nerede olursanız olun her şey anlık güncellenir.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 card-hover border border-gray-100">
+          <div class="w-12 h-12 gradient-bg rounded-2xl flex items-center justify-center mb-4 shadow">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-lg text-gray-900 mb-2">Ödeme Takibi</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Kapora, tam ödeme, beklemedeki rezervasyonları ayrı ayrı takip edin. Gelir raporlarınıza göz atın.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 card-hover border border-gray-100">
+          <div class="w-12 h-12 gradient-bg rounded-2xl flex items-center justify-center mb-4 shadow">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-lg text-gray-900 mb-2">WhatsApp Entegrasyonu</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Rezervasyon kaydedilince müşteriye otomatik WhatsApp mesajı gönderin.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- NASIL ÇALIŞIR -->
+  <section id="nasil-calisir" class="py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-black text-gray-900 mb-4">3 adımda başlayın</h2>
+        <p class="text-gray-500 text-lg">Kurulum yok, kart bilgisi yok. Dakikalar içinde hazır.</p>
+      </div>
+
+      <div class="relative">
+        <!-- Connecting line -->
+        <div class="hidden md:block absolute left-1/2 top-8 bottom-8 w-0.5 bg-gradient-to-b from-primary to-blue-200 -translate-x-1/2"></div>
+
+        <div class="space-y-12">
+
+          <div class="flex flex-col md:flex-row items-center gap-8">
+            <div class="md:w-1/2 md:text-right">
+              <h3 class="text-xl font-bold text-gray-900 mb-2">Hesap oluşturun</h3>
+              <p class="text-gray-500">E-posta adresinizle ücretsiz kayıt olun. Google hesabınızla da girebilirsiniz.</p>
+            </div>
+            <div class="w-16 h-16 gradient-bg rounded-2xl flex items-center justify-center text-white font-black text-xl shadow-lg flex-shrink-0 z-10">1</div>
+            <div class="md:w-1/2"></div>
+          </div>
+
+          <div class="flex flex-col md:flex-row items-center gap-8">
+            <div class="md:w-1/2"></div>
+            <div class="w-16 h-16 gradient-bg rounded-2xl flex items-center justify-center text-white font-black text-xl shadow-lg flex-shrink-0 z-10">2</div>
+            <div class="md:w-1/2">
+              <h3 class="text-xl font-bold text-gray-900 mb-2">Odalarınızı ekleyin</h3>
+              <p class="text-gray-500">Mülklerinizi tanımlayın. Oda, daire, villa — tüm türler desteklenir.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col md:flex-row items-center gap-8">
+            <div class="md:w-1/2 md:text-right">
+              <h3 class="text-xl font-bold text-gray-900 mb-2">Rezervasyonları yönetin</h3>
+              <p class="text-gray-500">Misafir bilgileri, ödeme durumu, giriş-çıkış tarihleri — hepsi tek ekranda.</p>
+            </div>
+            <div class="w-16 h-16 gradient-bg rounded-2xl flex items-center justify-center text-white font-black text-xl shadow-lg flex-shrink-0 z-10">3</div>
+            <div class="md:w-1/2"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FİYATLAR -->
+  <section id="fiyatlar" class="py-24 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-10">
+        <h2 class="text-3xl sm:text-4xl font-black text-gray-900 mb-4">Sade fiyatlandırma</h2>
+        <p class="text-gray-500 text-lg">Gizli ücret yok. İstediğiniz zaman iptal edin.</p>
+      </div>
+
+      <!-- Aylık / Yıllık Toggle -->
+      <div class="flex justify-center mb-10">
+        <div class="inline-flex bg-gray-200 rounded-xl p-1 gap-1">
+          <button id="btn-monthly" onclick="setBilling('monthly')"
+            class="px-6 py-2 rounded-lg text-sm font-semibold transition-all text-gray-500">
+            Aylık
+          </button>
+          <button id="btn-yearly" onclick="setBilling('yearly')"
+            class="px-6 py-2 rounded-lg text-sm font-semibold transition-all gradient-bg text-white shadow">
+            Yıllık <span class="bg-white/20 text-white text-xs px-1.5 py-0.5 rounded-full ml-1">💰 İndirim</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Plan Kartları -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-14">
+
+        <!-- Ücretsiz -->
+        <div class="bg-white rounded-2xl p-5 border border-gray-200 card-hover flex flex-col">
+          <div class="mb-4">
+            <div class="text-2xl mb-1">🆓</div>
+            <h3 class="font-extrabold text-gray-900">Ücretsiz</h3>
+            <p class="text-gray-400 text-xs mt-0.5">Deneyimlemek için</p>
+          </div>
+          <div class="mb-4">
+            <span class="text-3xl font-black text-gray-900">₺0</span>
+            <span class="text-gray-400 text-xs ml-1">/ay</span>
+          </div>
+          <ul class="space-y-2 text-xs text-gray-500 flex-1 mb-5">
+            <li class="flex gap-1.5 items-center"><span class="text-green-500 font-bold">✓</span> 3 oda</li>
+            <li class="flex gap-1.5 items-center"><span class="text-green-500 font-bold">✓</span> 10 rezervasyon/ay</li>
+            <li class="flex gap-1.5 items-center"><span class="text-green-500 font-bold">✓</span> Takvim görünümü</li>
+            <li class="flex gap-1.5 items-center"><span class="text-gray-300">✗</span> Mali rapor</li>
+            <li class="flex gap-1.5 items-center"><span class="text-gray-300">✗</span> WhatsApp entegrasyon</li>
+            <li class="flex gap-1.5 items-center"><span class="text-gray-300">✗</span> Öncelikli destek</li>
+          </ul>
+          <a href="register.html" class="block text-center border-2 border-gray-300 text-gray-600 font-bold py-2.5 rounded-xl hover:border-primary hover:text-primary transition-colors text-sm">
+            Başla
+          </a>
+        </div>
+
+        <!-- Başlangıç -->
+        <div class="bg-white rounded-2xl p-5 border-2 border-green-400 card-hover flex flex-col relative">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+            <span class="bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap">🎁 7 Gün Ücretsiz</span>
+          </div>
+          <div class="mb-4 mt-2">
+            <div class="text-2xl mb-1">🌱</div>
+            <h3 class="font-extrabold text-green-700">Başlangıç</h3>
+            <p class="text-gray-400 text-xs mt-0.5">10 odaya kadar</p>
+          </div>
+          <div class="mb-4">
+            <span class="text-3xl font-black text-gray-900 price-monthly">₺149</span>
+            <span class="text-3xl font-black text-gray-900 price-yearly hidden">₺1.490</span>
+            <span class="text-gray-400 text-xs ml-1 billing-monthly">/ay</span>
+            <span class="text-gray-400 text-xs ml-1 billing-yearly hidden">/yıl</span>
+            <p class="text-gray-400 text-xs mt-0.5 sub-yearly hidden">~₺124/ay · yıllık</p>
+          </div>
+          <ul class="space-y-2 text-xs text-gray-500 flex-1 mb-5">
+            <li class="flex gap-1.5 items-center"><span class="text-green-500 font-bold">✓</span> 10 oda</li>
+            <li class="flex gap-1.5 items-center"><span class="text-green-500 font-bold">✓</span> 50 rezervasyon/ay</li>
+            <li class="flex gap-1.5 items-center"><span class="text-green-500 font-bold">✓</span> Mali rapor</li>
+            <li class="flex gap-1.5 items-center"><span class="text-green-500 font-bold">✓</span> PDF/Excel çıktısı</li>
+            <li class="flex gap-1.5 items-center"><span class="text-green-500 font-bold">✓</span> Müşteri geçmişi</li>
+            <li class="flex gap-1.5 items-center"><span class="text-gray-300">✗</span> WhatsApp entegrasyon</li>
+          </ul>
+          <a href="register.html" class="block text-center bg-green-500 text-white font-bold py-2.5 rounded-xl hover:bg-green-600 transition-colors text-sm">
+            7 Gün Ücretsiz Dene
+          </a>
+        </div>
+
+        <!-- Temel -->
+        <div class="gradient-bg rounded-2xl p-5 card-hover flex flex-col relative">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+            <span class="bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full">🏷️ POPÜLER</span>
+          </div>
+          <div class="mb-4 mt-2">
+            <div class="text-2xl mb-1">⭐</div>
+            <h3 class="font-extrabold text-white">Temel</h3>
+            <p class="text-blue-200 text-xs mt-0.5">20 odaya kadar</p>
+          </div>
+          <div class="mb-4">
+            <span class="text-3xl font-black text-white price-monthly">₺249</span>
+            <span class="text-3xl font-black text-white price-yearly hidden">₺2.490</span>
+            <span class="text-blue-200 text-xs ml-1 billing-monthly">/ay</span>
+            <span class="text-blue-200 text-xs ml-1 billing-yearly hidden">/yıl</span>
+            <p class="text-blue-200 text-xs mt-0.5 sub-yearly hidden">~₺207/ay · yıllık</p>
+          </div>
+          <ul class="space-y-2 text-xs text-blue-100 flex-1 mb-5">
+            <li class="flex gap-1.5 items-center"><span class="text-green-400 font-bold">✓</span> 20 oda</li>
+            <li class="flex gap-1.5 items-center"><span class="text-green-400 font-bold">✓</span> 150 rezervasyon/ay</li>
+            <li class="flex gap-1.5 items-center"><span class="text-green-400 font-bold">✓</span> Mali rapor</li>
+            <li class="flex gap-1.5 items-center"><span class="text-green-400 font-bold">✓</span> PDF/Excel çıktısı</li>
+            <li class="flex gap-1.5 items-center"><span class="text-green-400 font-bold">✓</span> WhatsApp entegrasyon</li>
+            <li class="flex gap-1.5 items-center"><span class="text-blue-300">✗</span> Öncelikli destek</li>
+          </ul>
+          <a href="register.html" class="block text-center bg-white text-primary font-bold py-2.5 rounded-xl hover:bg-blue-50 transition-colors text-sm">
+            Bu Planı Seç →
+          </a>
+        </div>
+
+        <!-- Pro -->
+        <div class="bg-white rounded-2xl p-5 border-2 border-purple-400 card-hover flex flex-col">
+          <div class="mb-4">
+            <div class="text-2xl mb-1">🚀</div>
+            <h3 class="font-extrabold text-purple-700">Pro</h3>
+            <p class="text-gray-400 text-xs mt-0.5">30 odaya kadar</p>
+          </div>
+          <div class="mb-4">
+            <span class="text-3xl font-black text-gray-900 price-monthly">₺349</span>
+            <span class="text-3xl font-black text-gray-900 price-yearly hidden">₺3.490</span>
+            <span class="text-gray-400 text-xs ml-1 billing-monthly">/ay</span>
+            <span class="text-gray-400 text-xs ml-1 billing-yearly hidden">/yıl</span>
+            <p class="text-gray-400 text-xs mt-0.5 sub-yearly hidden">~₺290/ay · yıllık</p>
+          </div>
+          <ul class="space-y-2 text-xs text-gray-500 flex-1 mb-5">
+            <li class="flex gap-1.5 items-center"><span class="text-green-500 font-bold">✓</span> 30 oda</li>
+            <li class="flex gap-1.5 items-center"><span class="text-green-500 font-bold">✓</span> 300 rezervasyon/ay</li>
+            <li class="flex gap-1.5 items-center"><span class="text-green-500 font-bold">✓</span> Mali rapor</li>
+            <li class="flex gap-1.5 items-center"><span class="text-green-500 font-bold">✓</span> WhatsApp entegrasyon</li>
+            <li class="flex gap-1.5 items-center"><span class="text-green-500 font-bold">✓</span> PDF/Excel çıktısı</li>
+            <li class="flex gap-1.5 items-center"><span class="text-gray-300">✗</span> Öncelikli destek</li>
+          </ul>
+          <a href="register.html" class="block text-center border-2 border-purple-400 text-purple-700 font-bold py-2.5 rounded-xl hover:bg-purple-50 transition-colors text-sm">
+            Bu Planı Seç →
+          </a>
+        </div>
+
+        <!-- Full -->
+        <div class="bg-white rounded-2xl p-5 border-2 border-orange-400 card-hover flex flex-col relative">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+            <span class="bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap">💎 EN İYİ DEĞER</span>
+          </div>
+          <div class="mb-4 mt-2">
+            <div class="text-2xl mb-1">💎</div>
+            <h3 class="font-extrabold text-orange-600">Full</h3>
+            <p class="text-gray-400 text-xs mt-0.5">Sınırsız oda</p>
+          </div>
+          <div class="mb-4">
+            <span class="text-3xl font-black text-gray-900 price-monthly">₺449</span>
+            <span class="text-3xl font-black text-gray-900 price-yearly hidden">₺4.490</span>
+            <span class="text-gray-400 text-xs ml-1 billing-monthly">/ay</span>
+            <span class="text-gray-400 text-xs ml-1 billing-yearly hidden">/yıl</span>
+            <p class="text-gray-400 text-xs mt-0.5 sub-yearly hidden">~₺374/ay · yıllık</p>
+          </div>
+          <ul class="space-y-2 text-xs text-gray-500 flex-1 mb-5">
+            <li class="flex gap-1.5 items-center"><span class="text-green-500 font-bold">✓</span> Sınırsız oda</li>
+            <li class="flex gap-1.5 items-center"><span class="text-green-500 font-bold">✓</span> Sınırsız rezervasyon</li>
+            <li class="flex gap-1.5 items-center"><span class="text-green-500 font-bold">✓</span> Mali rapor</li>
+            <li class="flex gap-1.5 items-center"><span class="text-green-500 font-bold">✓</span> WhatsApp entegrasyon</li>
+            <li class="flex gap-1.5 items-center"><span class="text-green-500 font-bold">✓</span> PDF/Excel çıktısı</li>
+            <li class="flex gap-1.5 items-center"><span class="text-green-500 font-bold">✓</span> Öncelikli destek</li>
+          </ul>
+          <a href="register.html" class="block text-center bg-orange-500 text-white font-bold py-2.5 rounded-xl hover:bg-orange-600 transition-colors text-sm">
+            Bu Planı Seç →
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Özellik Karşılaştırma Tablosu -->
+      <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
+        <button onclick="toggleTable()" class="w-full flex items-center justify-between px-6 py-4 hover:bg-gray-50 transition-colors">
+          <span class="font-bold text-gray-900">Plan Karşılaştırması</span>
+          <span id="table-toggle-icon" class="text-primary text-sm font-semibold">Göster ▼</span>
+        </button>
+        <div id="comparison-table" class="hidden overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-gray-50 border-t border-gray-100">
+                <th class="text-left px-6 py-3 text-gray-500 font-semibold text-xs w-40">Özellik</th>
+                <th class="px-4 py-3 text-gray-500 font-semibold text-xs text-center">Ücretsiz</th>
+                <th class="px-4 py-3 text-green-600 font-semibold text-xs text-center">🌱 Başlangıç</th>
+                <th class="px-4 py-3 text-primary font-semibold text-xs text-center">⭐ Temel</th>
+                <th class="px-4 py-3 text-purple-600 font-semibold text-xs text-center">🚀 Pro</th>
+                <th class="px-4 py-3 text-orange-500 font-semibold text-xs text-center">💎 Full</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-50">
+              <tr class="hover:bg-gray-50">
+                <td class="px-6 py-3 text-gray-700 font-medium">Oda sayısı</td>
+                <td class="px-4 py-3 text-center text-gray-500">3</td>
+                <td class="px-4 py-3 text-center font-semibold text-green-600">10</td>
+                <td class="px-4 py-3 text-center font-semibold text-primary">20</td>
+                <td class="px-4 py-3 text-center font-semibold text-purple-600">30</td>
+                <td class="px-4 py-3 text-center font-semibold text-orange-500">Sınırsız</td>
+              </tr>
+              <tr class="bg-gray-50/50 hover:bg-gray-50">
+                <td class="px-6 py-3 text-gray-700 font-medium">Rezervasyon/ay</td>
+                <td class="px-4 py-3 text-center text-gray-500">10</td>
+                <td class="px-4 py-3 text-center font-semibold text-green-600">50</td>
+                <td class="px-4 py-3 text-center font-semibold text-primary">150</td>
+                <td class="px-4 py-3 text-center font-semibold text-purple-600">300</td>
+                <td class="px-4 py-3 text-center font-semibold text-orange-500">Sınırsız</td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="px-6 py-3 text-gray-700 font-medium">Mali rapor</td>
+                <td class="px-4 py-3 text-center text-gray-300">✗</td>
+                <td class="px-4 py-3 text-center text-green-500 text-lg">✓</td>
+                <td class="px-4 py-3 text-center text-green-500 text-lg">✓</td>
+                <td class="px-4 py-3 text-center text-green-500 text-lg">✓</td>
+                <td class="px-4 py-3 text-center text-green-500 text-lg">✓</td>
+              </tr>
+              <tr class="bg-gray-50/50 hover:bg-gray-50">
+                <td class="px-6 py-3 text-gray-700 font-medium">PDF/Excel çıktısı</td>
+                <td class="px-4 py-3 text-center text-gray-300">✗</td>
+                <td class="px-4 py-3 text-center text-green-500 text-lg">✓</td>
+                <td class="px-4 py-3 text-center text-green-500 text-lg">✓</td>
+                <td class="px-4 py-3 text-center text-green-500 text-lg">✓</td>
+                <td class="px-4 py-3 text-center text-green-500 text-lg">✓</td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="px-6 py-3 text-gray-700 font-medium">Müşteri geçmişi</td>
+                <td class="px-4 py-3 text-center text-gray-300">✗</td>
+                <td class="px-4 py-3 text-center text-green-500 text-lg">✓</td>
+                <td class="px-4 py-3 text-center text-green-500 text-lg">✓</td>
+                <td class="px-4 py-3 text-center text-green-500 text-lg">✓</td>
+                <td class="px-4 py-3 text-center text-green-500 text-lg">✓</td>
+              </tr>
+              <tr class="bg-gray-50/50 hover:bg-gray-50">
+                <td class="px-6 py-3 text-gray-700 font-medium">WhatsApp entegrasyon</td>
+                <td class="px-4 py-3 text-center text-gray-300">✗</td>
+                <td class="px-4 py-3 text-center text-gray-300">✗</td>
+                <td class="px-4 py-3 text-center text-green-500 text-lg">✓</td>
+                <td class="px-4 py-3 text-center text-green-500 text-lg">✓</td>
+                <td class="px-4 py-3 text-center text-green-500 text-lg">✓</td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="px-6 py-3 text-gray-700 font-medium">Öncelikli destek</td>
+                <td class="px-4 py-3 text-center text-gray-300">✗</td>
+                <td class="px-4 py-3 text-center text-gray-300">✗</td>
+                <td class="px-4 py-3 text-center text-gray-300">✗</td>
+                <td class="px-4 py-3 text-center text-gray-300">✗</td>
+                <td class="px-4 py-3 text-center text-green-500 text-lg">✓</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="text-center text-gray-400 text-xs mt-6">Tüm planlar yıllık faturalandırılır • İstediğiniz zaman iptal edin • Destek: destek@bookstay.app</p>
+
+    </div>
+  </section>
+
+  <script>
+    function setBilling(type) {
+      const isYearly = type === 'yearly';
+      document.getElementById('btn-yearly').className = isYearly
+        ? 'px-6 py-2 rounded-lg text-sm font-semibold transition-all gradient-bg text-white shadow'
+        : 'px-6 py-2 rounded-lg text-sm font-semibold transition-all text-gray-500';
+      document.getElementById('btn-monthly').className = !isYearly
+        ? 'px-6 py-2 rounded-lg text-sm font-semibold transition-all gradient-bg text-white shadow'
+        : 'px-6 py-2 rounded-lg text-sm font-semibold transition-all text-gray-500';
+      document.querySelectorAll('.price-monthly').forEach(el => el.classList.toggle('hidden', isYearly));
+      document.querySelectorAll('.price-yearly').forEach(el => el.classList.toggle('hidden', !isYearly));
+      document.querySelectorAll('.billing-monthly').forEach(el => el.classList.toggle('hidden', isYearly));
+      document.querySelectorAll('.billing-yearly').forEach(el => el.classList.toggle('hidden', !isYearly));
+      document.querySelectorAll('.sub-yearly').forEach(el => el.classList.toggle('hidden', !isYearly));
+    }
+
+    function toggleTable() {
+      const table = document.getElementById('comparison-table');
+      const icon  = document.getElementById('table-toggle-icon');
+      const open  = table.classList.toggle('hidden');
+      icon.textContent = open ? 'Göster ▼' : 'Gizle ▲';
+    }
+  </script>
+
+  <!-- CTA BANNER -->
+  <section class="gradient-bg py-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl sm:text-4xl font-black text-white mb-4">Hemen başlamaya hazır mısınız?</h2>
+      <p class="text-blue-200 text-lg mb-8">Ücretsiz hesap açın, dakikalar içinde ilk rezervasyonunuzu ekleyin.</p>
+      <a href="register.html"
+         class="inline-flex items-center gap-2 bg-white text-primary font-bold px-10 py-4 rounded-2xl hover:bg-blue-50 transition-colors shadow-lg text-base">
+        Ücretsiz Hesap Aç
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-xl gradient-bg flex items-center justify-center">
+            <span class="text-white font-black text-xs">K</span>
+          </div>
+          <span class="font-extrabold text-lg text-white">KonTak</span>
+        </div>
+        <div class="flex items-center gap-8 text-sm text-gray-400">
+          <a href="#" class="hover:text-white transition-colors">Gizlilik</a>
+          <a href="#" class="hover:text-white transition-colors">Kullanım Şartları</a>
+          <a href="#" class="hover:text-white transition-colors">İletişim</a>
+        </div>
+        <p class="text-gray-500 text-sm">© 2026 KonTak. Tüm hakları saklıdır.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

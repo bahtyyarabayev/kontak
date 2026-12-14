@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Calendar body (white rounded rect) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M32,22 H76 A10,10 0,0,1 86,32 V82 A10,10 0,0,1 76,92 H32 A10,10 0,0,1 22,82 V32 A10,10 0,0,1 32,22 Z" />
+
+    <!-- Calendar header (dark blue) -->
+    <path
+        android:fillColor="#0D47A1"
+        android:pathData="M32,22 H76 A10,10 0,0,1 86,32 V48 H22 V32 A10,10 0,0,1 32,22 Z" />
+
+    <!-- Crescent moon — white full circle -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M46,35 A10,10 0,1,0 66,35 A10,10 0,1,0 46,35 Z" />
+
+    <!-- Crescent moon — dark overlap to carve crescent shape -->
+    <path
+        android:fillColor="#0D47A1"
+        android:pathData="M52,31 A10,10 0,1,0 72,31 A10,10 0,1,0 52,31 Z" />
+
+    <!-- Small star next to moon -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M37,30 L38,33 L41,34 L38,35 L37,38 L36,35 L33,34 L36,33 Z" />
+
+    <!-- Calendar ring left (white outer) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M32,22 A6,6 0,1,0 44,22 A6,6 0,1,0 32,22 Z" />
+
+    <!-- Calendar ring left (hole) -->
+    <path
+        android:fillColor="#1565C0"
+        android:pathData="M35,22 A3,3 0,1,0 41,22 A3,3 0,1,0 35,22 Z" />
+
+    <!-- Calendar ring right (white outer) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M64,22 A6,6 0,1,0 76,22 A6,6 0,1,0 64,22 Z" />
+
+    <!-- Calendar ring right (hole) -->
+    <path
+        android:fillColor="#1565C0"
+        android:pathData="M67,22 A3,3 0,1,0 73,22 A3,3 0,1,0 67,22 Z" />
+
+    <!-- Date cell row 1 — col 1 -->
+    <path
+        android:fillColor="#90CAF9"
+        android:pathData="M26,55 H38 A2,2 0,0,1 40,57 V65 A2,2 0,0,1 38,67 H26 A2,2 0,0,1 24,65 V57 A2,2 0,0,1 26,55 Z" />
+
+    <!-- Date cell row 1 — col 2 -->
+    <path
+        android:fillColor="#90CAF9"
+        android:pathData="M46,55 H58 A2,2 0,0,1 60,57 V65 A2,2 0,0,1 58,67 H46 A2,2 0,0,1 44,65 V57 A2,2 0,0,1 46,55 Z" />
+
+    <!-- Date cell row 1 — col 3 -->
+    <path
+        android:fillColor="#90CAF9"
+        android:pathData="M66,55 H78 A2,2 0,0,1 80,57 V65 A2,2 0,0,1 78,67 H66 A2,2 0,0,1 64,65 V57 A2,2 0,0,1 66,55 Z" />
+
+    <!-- Date cell row 2 — col 1 -->
+    <path
+        android:fillColor="#90CAF9"
+        android:pathData="M26,71 H38 A2,2 0,0,1 40,73 V81 A2,2 0,0,1 38,83 H26 A2,2 0,0,1 24,81 V73 A2,2 0,0,1 26,71 Z" />
+
+    <!-- Date cell row 2 — col 2 HIGHLIGHTED (reserved) -->
+    <path
+        android:fillColor="#0D47A1"
+        android:pathData="M46,71 H58 A2,2 0,0,1 60,73 V81 A2,2 0,0,1 58,83 H46 A2,2 0,0,1 44,81 V73 A2,2 0,0,1 46,71 Z" />
+
+    <!-- Checkmark on reserved cell -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M48.5,77.5 L51.5,80.5 L57.5,73.5" />
+
+    <!-- Date cell row 2 — col 3 -->
+    <path
+        android:fillColor="#90CAF9"
+        android:pathData="M66,71 H78 A2,2 0,0,1 80,73 V81 A2,2 0,0,1 78,83 H66 A2,2 0,0,1 64,81 V73 A2,2 0,0,1 66,71 Z" />
+
+</vector>

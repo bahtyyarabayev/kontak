@@ -1,0 +1,13 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /kayitlar/{uid}/{allPaths=**} {
+      // Kayıt formu PDF'leri (misafir TC/imza içerir) sadece işletme sahibi ve admin tarafından okunabilir
+      allow read: if request.auth != null
+        && (request.auth.uid == uid || request.auth.token.email == "abayevbahtyyar@gmail.com");
+      allow write: if request.auth != null && request.auth.uid == uid;
+      // Admin, silinenlerden kalıcı sildiği kayıt formunun PDF dosyasını da siler
+      allow delete: if request.auth != null && request.auth.token.email == "abayevbahtyyar@gmail.com";
+    }
+  }
+}
